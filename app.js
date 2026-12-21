@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { User } from './models/user/user.js';
 
 const app = express();
-app.use(cors({ origin: 'http://localhost:4200' })); // Add origin
+app.use(cors({ origin: `${process.env.CORS_HOST}` })); // Add origin
 app.use(express.json());
 
 // validation schema
@@ -63,6 +63,6 @@ mongoose
   })
   .then(() => {
     console.log('Connected to MongoDB');
-    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+    app.listen(PORT, () => console.log(`Server running on ${process.env.HOST}:${PORT}`));
   })
   .catch((err) => console.error('MongoDB connection error:', process.env.MONGO_URI, err));
